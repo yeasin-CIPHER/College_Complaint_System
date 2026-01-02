@@ -1,0 +1,72 @@
+{% extends 'base.html' %}
+
+{% block title %}My Notices - College Portal{% endblock %}
+
+{% block content %}
+<div class="container-fluid">
+    <div class="row">
+        <!-- Sidebar -->
+        <div class="col-md-3 col-lg-2 px-0 sidebar">
+            <div class="p-3">
+                <h6 class="text-white text-uppercase mb-3">Student Panel</h6>
+                <nav class="nav flex-column">
+                    <a class="nav-link active" href="{% url 'core:student_notices' %}">
+                        <i class="bi bi-bell"></i> Notices
+                    </a>
+                    <a class="nav-link" href="{% url 'core:student_complaints' %}">
+                        <i class="bi bi-chat-left-text"></i> My Complaints
+                    </a>
+                    <a class="nav-link" href="{% url 'core:create_complaint' %}">
+                        <i class="bi bi-plus-circle"></i> Submit Complaint
+                    </a>
+                </nav>
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <div class="col-md-9 col-lg-10">
+            <div class="content-wrapper">
+                <div class="d-flex justify-content-between align-items-center mb-4">
+                    <h2><i class="bi bi-bell-fill text-primary"></i> Department Notices</h2>
+                    <span class="badge bg-primary">{{ notices|length }} Notice(s)</span>
+                </div>
+
+                {% if notices %}
+                    {% for notice in notices %}
+                    <div class="card">
+                        <div class="card-header d-flex justify-content-between align-items-center">
+                            <h5 class="mb-0">{{ notice.title }}</h5>
+                            <span class="badge bg-info">{{ notice.department.code }}</span>
+                        </div>
+                        <div class="card-body">
+                            <p class="card-text" style="white-space: pre-line;">{{ notice.content }}</p>
+                            
+                            <hr>
+                            
+                            <div class="d-flex justify-content-between text-muted small">
+                                <span>
+                                    <i class="bi bi-person"></i> 
+                                    Posted by: {{ notice.posted_by.get_full_name|default:"Administration" }}
+                                </span>
+                                <span>
+                                    <i class="bi bi-calendar"></i> 
+                                    {{ notice.created_at|date:"F d, Y" }} at {{ notice.created_at|time:"g:i A" }}
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                    {% endfor %}
+                {% else %}
+                    <div class="card">
+                        <div class="card-body text-center py-5">
+                            <i class="bi bi-inbox display-1 text-muted"></i>
+                            <h4 class="mt-3">No Notices Available</h4>
+                            <p class="text-muted">There are currently no notices for your department.</p>
+                        </div>
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

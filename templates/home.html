@@ -1,0 +1,69 @@
+{% extends 'base.html' %}
+
+{% block title %}Home - College Portal{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="row align-items-center" style="min-height: 80vh;">
+        <div class="col-lg-6">
+            <h1 class="display-4 fw-bold mb-4">
+                Smart College Notice & Complaint System
+            </h1>
+            <p class="lead text-muted mb-4">
+                Stay updated with department notices and submit complaints easily. 
+                A modern platform for seamless communication between students and administration.
+            </p>
+            <div class="d-grid gap-2 d-md-flex">
+                <a href="{% url 'core:login' %}" class="btn btn-primary btn-lg px-4">
+                    <i class="bi bi-box-arrow-in-right"></i> Login
+                </a>
+                <a href="{% url 'core:register' %}" class="btn btn-outline-primary btn-lg px-4">
+                    <i class="bi bi-person-plus"></i> Register
+                </a>
+            </div>
+        </div>
+        <div class="col-lg-6 text-center">
+            <i class="bi bi-mortarboard-fill text-primary" style="font-size: 15rem; opacity: 0.1;"></i>
+        </div>
+    </div>
+
+    <div class="row mt-5 mb-5">
+        <div class="col-md-4 mb-4">
+            <div class="card h-100 border-0 shadow-sm">
+                <div class="card-body text-center p-4">
+                    <i class="bi bi-bell-fill text-primary" style="font-size: 3rem;"></i>
+                    <h4 class="mt-3">Department Notices</h4>
+                    <p class="text-muted">
+                        Receive instant notifications about important announcements 
+                        from your department.
+                    </p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4 mb-4">
+            <div class="card h-100 border-0 shadow-sm">
+                <div class="card-body text-center p-4">
+                    <i class="bi bi-chat-left-text-fill text-success" style="font-size: 3rem;"></i>
+                    <h4 class="mt-3">Submit Complaints</h4>
+                    <p class="text-muted">
+                        Easily submit complaints and track their status. 
+                        Option to submit anonymously.
+                    </p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4 mb-4">
+            <div class="card h-100 border-0 shadow-sm">
+                <div class="card-body text-center p-4">
+                    <i class="bi bi-envelope-fill text-info" style="font-size: 3rem;"></i>
+                    <h4 class="mt-3">Email Alerts</h4>
+                    <p class="text-muted">
+                        Get email notifications when new notices are posted 
+                        or your complaint is addressed.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,137 @@
+{% extends 'base.html' %}
+
+{% block title %}Create Notice - Admin{% endblock %}
+
+{% block content %}
+<div class="container-fluid">
+    <div class="row">
+        <!-- Sidebar -->
+        <div class="col-md-3 col-lg-2 px-0 sidebar">
+            <div class="p-3">
+                <h6 class="text-white text-uppercase mb-3">Admin Panel</h6>
+                <nav class="nav flex-column">
+                    <a class="nav-link" href="{% url 'core:admin_dashboard' %}">
+                        <i class="bi bi-speedometer2"></i> Dashboard
+                    </a>
+                    <a class="nav-link" href="{% url 'core:admin_notices' %}">
+                        <i class="bi bi-bell"></i> Manage Notices
+                    </a>
+                    <a class="nav-link active" href="{% url 'core:create_notice' %}">
+                        <i class="bi bi-plus-circle"></i> Create Notice
+                    </a>
+                    <a class="nav-link" href="{% url 'core:admin_complaints' %}">
+                        <i class="bi bi-chat-left-text"></i> Manage Complaints
+                    </a>
+                </nav>
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <div class="col-md-9 col-lg-10">
+            <div class="content-wrapper">
+                <h2 class="mb-4"><i class="bi bi-plus-circle-fill text-primary"></i> Create New Notice</h2>
+
+                <div class="row justify-content-center">
+                    <div class="col-lg-8">
+                        <div class="card">
+                            <div class="card-header">
+                                <h5 class="mb-0">Notice Form</h5>
+                            </div>
+                            <div class="card-body">
+                                <form method="post">
+                                    {% csrf_token %}
+                                    
+                                    <div class="mb-3">
+                                        <label for="title" class="form-label">
+                                            Notice Title <span class="text-danger">*</span>
+                                        </label>
+                                        <input type="text" class="form-control" id="title" 
+                                               name="title" required maxlength="200"
+                                               placeholder="Enter notice title">
+                                        <small class="form-text text-muted">
+                                            Keep it concise and descriptive
+                                        </small>
+                                    </div>
+
+                                    <div class="mb-3">
+                                        <label for="department" class="form-label">
+                                            Target Department <span class="text-danger">*</span>
+                                        </label>
+                                        <select class="form-select" id="department" name="department" required>
+                                            <option value="">Select Department</option>
+                                            {% for dept in departments %}
+                                                <option value="{{ dept.id }}">
+                                                    {{ dept.code }} - {{ dept.name }}
+                                                </option>
+                                            {% endfor %}
+                                        </select>
+                                        <small class="form-text text-muted">
+                                            Notice will be sent to all students in this department
+                                        </small>
+                                    </div>
+
+                                    <div class="mb-3">
+                                        <label for="content" class="form-label">
+                                            Notice Content <span class="text-danger">*</span>
+                                        </label>
+                                        <textarea class="form-control" id="content" name="content" 
+                                                  rows="8" required
+                                                  placeholder="Enter the detailed content of the notice..."></textarea>
+                                        <small class="form-text text-muted">
+                                            Provide all relevant information clearly
+                                        </small>
+                                    </div>
+
+                                    <div class="mb-4">
+                                        <div class="form-check">
+                                            <input class="form-check-input" type="checkbox" 
+                                                   id="is_active" name="is_active" checked>
+                                            <label class="form-check-label" for="is_active">
+                                                Publish immediately
+                                            </label>
+                                        </div>
+                                        <small class="form-text text-muted">
+                                            If checked, students will receive email notifications immediately
+                                        </small>
+                                    </div>
+
+                                    <div class="alert alert-info">
+                                        <i class="bi bi-info-circle"></i>
+                                        <strong>Note:</strong> Email notifications will be sent to all 
+                                        students in the selected department when this notice is published.
+                                    </div>
+
+                                    <div class="d-grid gap-2 d-md-flex justify-content-md-end">
+                                        <a href="{% url 'core:admin_notices' %}" 
+                                           class="btn btn-secondary">
+                                            <i class="bi bi-x-circle"></i> Cancel
+                                        </a>
+                                        <button type="submit" class="btn btn-primary">
+                                            <i class="bi bi-check-circle"></i> Publish Notice
+                                        </button>
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+
+                        <div class="card mt-3">
+                            <div class="card-body">
+                                <h6 class="card-title">
+                                    <i class="bi bi-lightbulb text-warning"></i> Tips for Writing Notices
+                                </h6>
+                                <ul class="mb-0">
+                                    <li>Use clear and concise language</li>
+                                    <li>Include all relevant dates and times</li>
+                                    <li>Specify any action required from students</li>
+                                    <li>Include contact information if needed</li>
+                                    <li>Proofread before publishing</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
